@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lannefy | Master Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+    <nav class="admin-nav">
+        <div class="nav-content">
+            <div class="logo-area">
+                <span class="logo-box">L</span>
+                <span class="logo-name">Lannefy.id</span>
+            </div>
+            <div class="nav-status">
+                <span class="badge-online">Refresh</span>
+                <button id="refreshBtn" class="btn-refresh"><i class="fas fa-sync-alt"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="header-main">
+            <h1>Admin Dashboard</h1>
+          
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <p>Pesanan Masuk</p>
+                <h2 id="totalOrders">0</h2>
+            </div>
+            <div class="stat-item">
+                <p>Menunggu Konfirmasi</p>
+                <h2 id="pendingOrders" class="warning">0</h2>
+            </div>
+            <div class="stat-item">
+                <p>Total Omzet</p>
+                <h2 id="totalRevenue">Rp 0</h2>
+            </div>
+        </div>
+
+        <div class="data-card">
+            <div class="card-header">
+                <h3>Daftar Pesanan</h3>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Cari invoice/target...">
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="table-admin">
+                    <thead>
+                        <tr>
+                            <th>Invoice & Waktu</th>
+                            <th>Layanan</th>
+                            <th>Target</th>
+                            <th>Nominal</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderTableBody">
+                        <tr><td colspan="6" class="msg">Menghubungkan ke database...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCEgC-zjiqpPyDze-37BIj3o5DaifN0A5E",
+            authDomain: "lannefyid.firebaseapp.com",
+            databaseURL: "https://lannefyid-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "lannefyid",
+            storageBucket: "lannefyid.firebasestorage.app",
+            messagingSenderId: "64663199514",
+            appId: "1:64663199514:web:a68833d05fc3876a6696a3"
+        };
+        firebase.initializeApp(firebaseConfig);
+        var db = firebase.database();
+    </script>
+    <script src="admin.js"></script>
+</body>
+</html>
